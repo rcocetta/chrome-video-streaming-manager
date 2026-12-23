@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Streaming Bedtime</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>Stop playing after</h1>
+  <form id="setup">
+    <div class="chips" role="group" aria-label="Common choices">
+      <button type="button" value="15">15</button><button type="button" value="30">30</button><button type="button" value="45">45</button><button type="button" value="60">60</button>
+    </div>
+    <label class="minutes"><input id="minutes" type="number" min="1" max="600" step="1" required> minutes</label>
+    <button class="main">Start timer</button>
+  </form>
+  <div id="running" hidden>
+    <div id="count"></div><p id="until"></p>
+    <button class="main" id="more" type="button">15 more minutes</button>
+    <button class="main quiet" id="cancel" type="button">Turn off timer</button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <fieldset>
+    <legend>Skip automatically</legend>
+    <label><input type="checkbox" id="skipIntro"> Skip intros</label>
+    <label><input type="checkbox" id="skipRecap"> Skip recaps</label>
+  </fieldset>
+  <p id="last" hidden></p>
+  <script src="popup.js"></script>
+</body>
+</html>

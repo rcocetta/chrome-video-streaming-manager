@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Streaming Bedtime",
+  "version": "0.1.0",
+  "description": "Sleep timer, skip intro and skip recap for Netflix, Disney+ and Prime Video. Collects nothing.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": [
+    "https://*.netflix.com/*",
+    "https://*.disneyplus.com/*",
+    "https://*.primevideo.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.netflix.com/*",
+        "https://*.disneyplus.com/*",
+        "https://*.primevideo.com/*"
+      ],
+      "js": ["sites.js", "notice.js", "content.js"]
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Streaming Bedtime" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
