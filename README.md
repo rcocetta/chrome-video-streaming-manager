@@ -15,6 +15,8 @@ This is an independent project. It is not affiliated with or endorsed by Netflix
 3. Click **Load unpacked** and choose the `extension` folder.
 4. Pin the moon icon to the toolbar so it's easy to reach.
 
+**Microsoft Edge** works too: follow the same steps, but open `edge://extensions`. The automated tests pass in Edge 159 on Linux. It hasn't been tried there on the real streaming sites yet.
+
 To update, pull the latest code and click the reload icon on the extension's card in `chrome://extensions`.
 
 ## Use
@@ -82,7 +84,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run package` writes the Chrome Web Store upload to `dist/` (it needs Python 3). The store texts and images are in `store/`.
+`npm run package` writes a zip of the extension to `dist/` (it needs Python 3).
 
 The tests run the real extension in Chromium against imitation players and take about 30 seconds. Because they never contact the real sites, they can't tell you when one has changed. Set `CHROMIUM_PATH` to use a Chromium you already have.
 

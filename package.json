@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "package": "mkdir -p dist && rm -f dist/streaming-bedtime-store.zip && cd extension && python3 -m zipfile -c ../dist/streaming-bedtime-store.zip *"
+    "package": "mkdir -p dist && rm -f dist/streaming-bedtime.zip && cd extension && python3 -m zipfile -c ../dist/streaming-bedtime.zip *"
   },
   "devDependencies": { "playwright": "1.66.1" }
 }
